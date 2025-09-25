@@ -52,7 +52,7 @@ function SignUp() {
       <div className={styles.signUpFormDescription}>
         <div className={styles.logoNameDetail}>
           <div className={styles.logo}>
-            <h1>ChhaviAnvaya</h1>
+            <h1>Post Here</h1>
           </div>
           <div className={styles.description}>
             <span>

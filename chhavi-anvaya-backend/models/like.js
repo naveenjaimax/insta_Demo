@@ -36,6 +36,8 @@ module.exports = (sequelize, DataTypes) => {
     {
       sequelize,
       modelName: "Like",
+         tableName: "likes", // Important: match your DB table
+      timestamps: true,  
     }
   );
   return Like;

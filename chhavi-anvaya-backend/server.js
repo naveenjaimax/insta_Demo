@@ -10,15 +10,25 @@ const followRoutes = require("./routes/followRoutes")
 const path = require('path')
 const app = express();
 
-// Middleware
+
 app.use(
   cors({
-    origin: process.env.CLIENT_URL || "http://localhost:3000", // React app origin (make sure this is correct)
-    credentials: true,  // Allow cookies to be sent
-    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"], // Allow these methods
-    allowedHeaders: ["Content-Type", "Authorization"],  // Allow these headers
+    origin: ["http://localhost:3000", "http://127.0.0.1:3000"], // allow both
+    credentials: true,
+    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
   })
 );
+
+// // Middleware
+// app.use(
+//   cors({
+//     origin: process.env.CLIENT_URL || "http://localhost:3000", // React app origin (make sure this is correct)
+//     credentials: true,  // Allow cookies to be sent
+//     methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"], // Allow these methods
+//     allowedHeaders: ["Content-Type", "Authorization"],  // Allow these headers
+//   })
+// );
 
 app.use(express.json());
 app.use(cookieParser()); 

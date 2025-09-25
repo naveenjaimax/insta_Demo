@@ -1,6 +1,6 @@
 # Instagram Clone -- Full-Stack Social Media App (React, Node, Express, PostgreSQL)
 
-# ChhaviAnvaya
+# Post Here
 
 ## Overview
 

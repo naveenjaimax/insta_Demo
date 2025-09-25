@@ -47,7 +47,7 @@ function Navigation({ handleSetCreatePost }) {
   return (
     <div className={styles.sideNavBar}>
       <div className={styles.logo}>
-        <h1>ChhaviAnvaya</h1>
+        <h1>PostHere</h1>
       </div>
       <div className={styles.navigation}>
         <nav className={styles.icons}>

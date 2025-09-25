@@ -28,6 +28,9 @@ module.exports = (sequelize, DataTypes) => {
     {
       sequelize,
       modelName: "Comment",
+          tableName: "comments", // important: matches your DB table
+    timestamps: true,
+    underscored: true, 
     }
   );
   return Comment;

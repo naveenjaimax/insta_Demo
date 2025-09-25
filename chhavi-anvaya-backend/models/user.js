@@ -77,8 +77,12 @@ module.exports = (sequelize, DataTypes) => {
       },
     },
     {
-      sequelize,
-      modelName: "User",
+       sequelize,
+    modelName: "User",
+    tableName: "users",      // ✅ match your PostgreSQL table
+    freezeTableName: true,  
+    timestamps: true,
+underscored: true 
     }
   );
   return User;

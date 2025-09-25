@@ -6,6 +6,8 @@ const sequelize = new Sequelize(process.env.PG_URI, {
   dialect: "postgres",
   logging: true, // Disable query logging set to false
 });
+console.log(sequelize , "sequelize");
+
 
 const connectDB = async () => {
   try {

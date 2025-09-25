@@ -4,46 +4,76 @@ const { User, Follow } = require("../models");
 
 const signUp = async (req, res) => {
   const { email, username, password, mobile, fullName } = req.body;
-  try {
-    const existingUser = await User.findOne({ where: { email } });
-    if (existingUser)
-      return res.status(400).json({ message: "Email ID already in use." });
-    const existingUsername = await User.findOne({ where: { username } });
-    if (existingUsername)
-      return res.status(400).json({ message: "Username already in use." });
+  console.log("[DEBUG] Request Body:", { email, username, password, mobile, fullName });
 
+  try {
+    // Check if email exists
+    console.log("[DEBUG] Checking if email exists...");
+    const existingUser = await User.findOne({ where: { email } });
+    console.log("[DEBUG] existingUser (email):", existingUser);
+    if (existingUser) {
+      console.log("[DEBUG] Email already in use.");
+      return res.status(400).json({ message: "Email ID already in use." });
+    }
+
+    // Check if username exists
+    console.log("[DEBUG] Checking if username exists...");
+    const existingUsername = await User.findOne({ where: { username } });
+    console.log("[DEBUG] existingUsername:", existingUsername);
+    if (existingUsername) {
+      console.log("[DEBUG] Username already in use.");
+      return res.status(400).json({ message: "Username already in use." });
+    }
+
+    // Validate password strength
+    console.log("[DEBUG] Validating password strength...");
     const passwordStrengthRegex = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d@$!%*?&]{6,}$/;
     if (!passwordStrengthRegex.test(password)) {
+      console.log("[DEBUG] Password does not meet strength requirements.");
       return res.status(400).json({
         message: "Password must be at least 6 characters long and contain letters and numbers",
       });
     }
 
-    const hashedPassowrd = await bcrypt.hash(password, 10);
+    // Hash password
+    console.log("[DEBUG] Hashing password...");
+    const hashedPassword = await bcrypt.hash(password, 10);
+    console.log("[DEBUG] Password hashed successfully.");
 
+    // Create new user
+    console.log("[DEBUG] Creating new user...");
     const newUser = await User.create({
       email,
       username,
-      password: hashedPassowrd,
+      password: hashedPassword,
       mobile,
       name: fullName,
     });
+    console.log("[DEBUG] New user created:", newUser);
 
+    // Default follow
+    console.log("[DEBUG] Finding default user to follow...");
     const defaultToFollow = await User.findOne({
-      where: {
-        username: "chhavi_anvaya"
-      },
+      where: { username: "chhavi_anvaya" },
       attributes: ["id"],
-    })
+    });
+    console.log("[DEBUG] Default user to follow:", defaultToFollow);
 
-    await Follow.create({
-      follower_id: newUser.id,
-      following_id: defaultToFollow.id
-    })
+    if (defaultToFollow) {
+      console.log("[DEBUG] Creating follow relation...");
+      await Follow.create({
+        follower_id: newUser.id,
+        following_id: defaultToFollow.id,
+      });
+      console.log("[DEBUG] Follow relation created successfully.");
+    } else {
+      console.log("[DEBUG] Default user to follow not found.");
+    }
 
+    console.log("[DEBUG] Sign up successful, sending response...");
     res.status(201).json({ success: true, user: newUser });
   } catch (error) {
-    console.error(error);
+    console.error("[DEBUG] Error in signUp:", error);
     res.status(500).json({ message: "Something went wrong." });
   }
 };

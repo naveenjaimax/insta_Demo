@@ -25,9 +25,12 @@ module.exports = (sequelize, DataTypes) => {
       following_id: DataTypes.INTEGER,
     },
     {
-      sequelize,
-      modelName: "Follow",
-    }
+    sequelize,
+    modelName: "Follow",
+    tableName: "follows", // important: matches your DB table
+    timestamps: true,
+    underscored: true, // maps created_at / updated_at
+  }
   );
   return Follow;
 };
