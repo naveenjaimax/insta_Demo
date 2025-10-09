@@ -10,6 +10,7 @@ import {
   faSquarePlus,
   faUser,
   faGear,
+  faPlay ,
   faRightFromBracket,
 } from "@fortawesome/free-solid-svg-icons";
 import styles from "../navigation/Navigation.module.css";
@@ -76,12 +77,19 @@ function Navigation({ handleSetCreatePost }) {
                 <FontAwesomeIcon icon={faMessage} />
               </Link>
             </li>
+             <li>
+              <Link to="/reels">
+                
+<FontAwesomeIcon icon={faPlay} />
+              </Link>
+            </li>
             <li onClick={() => handleIconClick(<NotificationNavigation />)}>
               <FontAwesomeIcon icon={faHeart} />
             </li>
             <li onClick={() => handleSetCreatePost(true)}>
               <FontAwesomeIcon icon={faSquarePlus} />
             </li>
+            
             <li>
               <Link to={`profile/${user?.username}`}>
                 <FontAwesomeIcon icon={faUser} />

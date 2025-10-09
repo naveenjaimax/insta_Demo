@@ -12,6 +12,7 @@ function HomeNavigation({ handleIconClick, handleSignOut, handleSetCreatePost })
       <Link to="/explore"><li>Explore</li></Link>
       <li onClick={() => handleIconClick(<SearchNavigation />)}>Search</li>
       <Link to="/messages"><li>Messages</li></Link>
+            <Link to="/reels"><li>Reels</li></Link>
       <li onClick={() => handleIconClick(<NotificationNavigation />)}>Notifications</li>
       <li onClick={() => handleSetCreatePost(true)}>Create Post</li>
       <Link to={`profile/${user?.username}`}><li>Profile</li></Link>

@@ -10,6 +10,7 @@ import Explore from "./pages/explore/Explore";
 import ProtectedRoute from "./components/ProtectedRoute";
 import CreatePost from "./components/createPostModal/CreatePostModal";
 import { useState } from "react";
+import ReelsPage from "./pages/reels/reels";
 
 function App() {
   return (
@@ -60,6 +61,16 @@ function Main() {
               </ProtectedRoute>
             }
           />
+   <Route
+            path="Reels"
+            element={
+              <ProtectedRoute>
+                <ReelsPage />
+              </ProtectedRoute>
+            }
+          />
+
+          
           <Route
             path="profile/:username"
             element={
